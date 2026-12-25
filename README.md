@@ -1,93 +1,20 @@
-# 🛰️ ISRO Craters and Boulders Detection Project
+# Crater and boulder detection in lunar imagery
 
-A professional **Space Image Analysis Project** that detects and analyzes **craters** and **boulders** from planetary surface images.
+**Project brief** · This repository contains the design and [license](LICENSE). Source code, labeled images and evaluation results have yet to be published.
 
-This project is designed for academic demonstration, research practice, and GitHub portfolio use. It focuses on identifying important surface features that are useful in planetary exploration, lunar mapping, landing-site analysis, and terrain understanding.
+The central challenge is distinguishing a crater rim from a raised object when both cast curved shadows. A useful first prototype would preserve the original image and show the evidence behind each candidate detection.
 
----
+## Proposed image analysis
 
-## 📌 Project Overview
+| Stage | Approach | What to check |
+| --- | --- | --- |
+| Prepare the image | Keep scale and illumination metadata, then normalize local contrast with OpenCV | Small surface features remain visible |
+| Identify crater candidates | Find circular and elliptical edges across several scales | Partial rims and overlapping craters |
+| Identify boulder candidates | Pair bright regions with nearby shadows along the illumination direction | Dark patches without a corresponding raised feature |
+| Review detections | Overlay candidate outlines and export positions, sizes and labels in a Streamlit interface | A reviewer can trace each row back to the image |
 
-Planetary surface analysis is an important part of space exploration. Craters and boulders provide useful information about surface age, terrain roughness, impact history, geological structure, and landing safety.
+## Evaluation plan
 
-This project helps analyze planetary or lunar surface images and identify two major surface features:
+Split annotated examples by source scene before cropping. This keeps adjacent patches from appearing in both training and evaluation. Match each predicted object to at most one annotation and report precision and recall separately for craters and boulders.
 
-- **Craters**
-- **Boulders**
-
-The system can be used for studying lunar terrain images and supporting automated terrain understanding for space mission-related analysis.
-
----
-
-## 🚀 Features
-
-- Detect craters from planetary surface images
-- Detect boulders from terrain images
-- Upload and analyze space surface images
-- Display processed detection output visually
-- Show detected object count
-- Support image preprocessing
-- Suitable for ISRO-themed academic project demonstration
-- GitHub-ready project structure
-- Easy to understand, run, and extend
-
----
-
-## 🛰️ Problem Statement
-
-During lunar and planetary missions, surface analysis is critical for:
-
-- Safe landing-site selection
-- Rover navigation
-- Terrain hazard detection
-- Geological study
-- Surface age estimation
-- Mission planning
-
-Manual identification of craters and boulders from high-resolution planetary images is time-consuming. This project aims to automate or simplify the detection process using image processing and computer vision techniques.
-
----
-
-## 🛠️ Technologies Used
-
-- Python
-- OpenCV
-- NumPy
-- Matplotlib
-- Streamlit
-- Pillow
-- Image Processing
-- Computer Vision
-
----
-
-## 📁 Project Structure
-
-```text
-isro_craters_boulders_project/
-│
-├── app/
-│   └── app.py
-│
-├── src/
-│   ├── crater_detection.py
-│   ├── boulder_detection.py
-│   ├── image_processing.py
-│   └── utils.py
-│
-├── dataset/
-│   ├── craters/
-│   ├── boulders/
-│   └── test_images/
-│
-├── outputs/
-│   ├── detected_craters/
-│   ├── detected_boulders/
-│   └── results/
-│
-├── assets/
-│   └── sample_images/
-│
-├── requirements.txt
-├── README.md
-└── .gitignore
+The first review should include crowded terrain, low-angle lighting and small objects near the image resolution limit. Keep physical size estimates separate from pixel measurements unless a reliable ground scale is available.
